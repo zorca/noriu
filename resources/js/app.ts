@@ -6,6 +6,7 @@ import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
 import { initializeTheme } from './composables/useAppearance';
+import eruda from 'eruda';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -38,3 +39,8 @@ createInertiaApp({
 
 // This will set light / dark mode on page load...
 initializeTheme();
+
+eruda.init();
+
+const urlParams = new URLSearchParams(window.location.search);
+console.log(urlParams);
