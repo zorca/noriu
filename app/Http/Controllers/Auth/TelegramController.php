@@ -95,21 +95,24 @@ class TelegramController extends Controller
      */
     private function findOrCreateUser(array $userData)
     {
-        // Generate a fake email if not provided
-        $email = $userData['email'] ?? sprintf(
-            'tg%s_%s@telegram.user',
-            $userData['id'],
-            Str::random(8)
-        );
+        // Ensure telegram_id exists in userData
+        if (!isset($userData['id'])) {
+            throw new \Exception('Telegram user ID missing');
+        }
 
         return \App\Models\User::firstOrCreate(
-            ['telegram_id' => $userData['id']],
+            ['telegram_id' => $userData['id']], // Search condition
             [
                 'name' => trim($userData['first_name'] . ' ' . ($userData['last_name'] ?? '')),
-                'email' => $email,
-                'password' => bcrypt(Str::random(16)),
+                'email' => $userData['email'] ?? $this->generateTelegramEmail($userData['id']),
+                'password' => bcrypt(Str::random(32)),
                 'avatar' => $userData['photo_url'] ?? null,
             ]
         );
+    }
+
+    private function generateTelegramEmail($telegramId): string
+    {
+        return "tg{$telegramId}_".Str::random(8)."@telegram.user";
     }
 }
