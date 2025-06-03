@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->bigInteger('telegram_id')->nullable()->unique();
             $table->string('name');
+            $table->string('avatar', 2048)->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
